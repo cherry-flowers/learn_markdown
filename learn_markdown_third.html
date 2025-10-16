@@ -1,0 +1,589 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>learn_markdown_third.md</title>
+<meta http-equiv="Content-type" content="text/html;charset=UTF-8">
+
+<style>
+/* https://github.com/microsoft/vscode/blob/master/extensions/markdown-language-features/media/markdown.css */
+/*---------------------------------------------------------------------------------------------
+ *  Copyright (c) Microsoft Corporation. All rights reserved.
+ *  Licensed under the MIT License. See License.txt in the project root for license information.
+ *--------------------------------------------------------------------------------------------*/
+
+body {
+	font-family: var(--vscode-markdown-font-family, -apple-system, BlinkMacSystemFont, "Segoe WPC", "Segoe UI", "Ubuntu", "Droid Sans", sans-serif);
+	font-size: var(--vscode-markdown-font-size, 14px);
+	padding: 0 26px;
+	line-height: var(--vscode-markdown-line-height, 22px);
+	word-wrap: break-word;
+}
+
+#code-csp-warning {
+	position: fixed;
+	top: 0;
+	right: 0;
+	color: white;
+	margin: 16px;
+	text-align: center;
+	font-size: 12px;
+	font-family: sans-serif;
+	background-color:#444444;
+	cursor: pointer;
+	padding: 6px;
+	box-shadow: 1px 1px 1px rgba(0,0,0,.25);
+}
+
+#code-csp-warning:hover {
+	text-decoration: none;
+	background-color:#007acc;
+	box-shadow: 2px 2px 2px rgba(0,0,0,.25);
+}
+
+body.scrollBeyondLastLine {
+	margin-bottom: calc(100vh - 22px);
+}
+
+body.showEditorSelection .code-line {
+	position: relative;
+}
+
+body.showEditorSelection .code-active-line:before,
+body.showEditorSelection .code-line:hover:before {
+	content: "";
+	display: block;
+	position: absolute;
+	top: 0;
+	left: -12px;
+	height: 100%;
+}
+
+body.showEditorSelection li.code-active-line:before,
+body.showEditorSelection li.code-line:hover:before {
+	left: -30px;
+}
+
+.vscode-light.showEditorSelection .code-active-line:before {
+	border-left: 3px solid rgba(0, 0, 0, 0.15);
+}
+
+.vscode-light.showEditorSelection .code-line:hover:before {
+	border-left: 3px solid rgba(0, 0, 0, 0.40);
+}
+
+.vscode-light.showEditorSelection .code-line .code-line:hover:before {
+	border-left: none;
+}
+
+.vscode-dark.showEditorSelection .code-active-line:before {
+	border-left: 3px solid rgba(255, 255, 255, 0.4);
+}
+
+.vscode-dark.showEditorSelection .code-line:hover:before {
+	border-left: 3px solid rgba(255, 255, 255, 0.60);
+}
+
+.vscode-dark.showEditorSelection .code-line .code-line:hover:before {
+	border-left: none;
+}
+
+.vscode-high-contrast.showEditorSelection .code-active-line:before {
+	border-left: 3px solid rgba(255, 160, 0, 0.7);
+}
+
+.vscode-high-contrast.showEditorSelection .code-line:hover:before {
+	border-left: 3px solid rgba(255, 160, 0, 1);
+}
+
+.vscode-high-contrast.showEditorSelection .code-line .code-line:hover:before {
+	border-left: none;
+}
+
+img {
+	max-width: 100%;
+	max-height: 100%;
+}
+
+a {
+	text-decoration: none;
+}
+
+a:hover {
+	text-decoration: underline;
+}
+
+a:focus,
+input:focus,
+select:focus,
+textarea:focus {
+	outline: 1px solid -webkit-focus-ring-color;
+	outline-offset: -1px;
+}
+
+hr {
+	border: 0;
+	height: 2px;
+	border-bottom: 2px solid;
+}
+
+h1 {
+	padding-bottom: 0.3em;
+	line-height: 1.2;
+	border-bottom-width: 1px;
+	border-bottom-style: solid;
+}
+
+h1, h2, h3 {
+	font-weight: normal;
+}
+
+table {
+	border-collapse: collapse;
+}
+
+table > thead > tr > th {
+	text-align: left;
+	border-bottom: 1px solid;
+}
+
+table > thead > tr > th,
+table > thead > tr > td,
+table > tbody > tr > th,
+table > tbody > tr > td {
+	padding: 5px 10px;
+}
+
+table > tbody > tr + tr > td {
+	border-top: 1px solid;
+}
+
+blockquote {
+	margin: 0 7px 0 5px;
+	padding: 0 16px 0 10px;
+	border-left-width: 5px;
+	border-left-style: solid;
+}
+
+code {
+	font-family: Menlo, Monaco, Consolas, "Droid Sans Mono", "Courier New", monospace, "Droid Sans Fallback";
+	font-size: 1em;
+	line-height: 1.357em;
+}
+
+body.wordWrap pre {
+	white-space: pre-wrap;
+}
+
+pre:not(.hljs),
+pre.hljs code > div {
+	padding: 16px;
+	border-radius: 3px;
+	overflow: auto;
+}
+
+pre code {
+	color: var(--vscode-editor-foreground);
+	tab-size: 4;
+}
+
+/** Theming */
+
+.vscode-light pre {
+	background-color: rgba(220, 220, 220, 0.4);
+}
+
+.vscode-dark pre {
+	background-color: rgba(10, 10, 10, 0.4);
+}
+
+.vscode-high-contrast pre {
+	background-color: rgb(0, 0, 0);
+}
+
+.vscode-high-contrast h1 {
+	border-color: rgb(0, 0, 0);
+}
+
+.vscode-light table > thead > tr > th {
+	border-color: rgba(0, 0, 0, 0.69);
+}
+
+.vscode-dark table > thead > tr > th {
+	border-color: rgba(255, 255, 255, 0.69);
+}
+
+.vscode-light h1,
+.vscode-light hr,
+.vscode-light table > tbody > tr + tr > td {
+	border-color: rgba(0, 0, 0, 0.18);
+}
+
+.vscode-dark h1,
+.vscode-dark hr,
+.vscode-dark table > tbody > tr + tr > td {
+	border-color: rgba(255, 255, 255, 0.18);
+}
+
+</style>
+
+<style>
+/* Tomorrow Theme */
+/* http://jmblog.github.com/color-themes-for-google-code-highlightjs */
+/* Original theme - https://github.com/chriskempson/tomorrow-theme */
+
+/* Tomorrow Comment */
+.hljs-comment,
+.hljs-quote {
+	color: #8e908c;
+}
+
+/* Tomorrow Red */
+.hljs-variable,
+.hljs-template-variable,
+.hljs-tag,
+.hljs-name,
+.hljs-selector-id,
+.hljs-selector-class,
+.hljs-regexp,
+.hljs-deletion {
+	color: #c82829;
+}
+
+/* Tomorrow Orange */
+.hljs-number,
+.hljs-built_in,
+.hljs-builtin-name,
+.hljs-literal,
+.hljs-type,
+.hljs-params,
+.hljs-meta,
+.hljs-link {
+	color: #f5871f;
+}
+
+/* Tomorrow Yellow */
+.hljs-attribute {
+	color: #eab700;
+}
+
+/* Tomorrow Green */
+.hljs-string,
+.hljs-symbol,
+.hljs-bullet,
+.hljs-addition {
+	color: #718c00;
+}
+
+/* Tomorrow Blue */
+.hljs-title,
+.hljs-section {
+	color: #4271ae;
+}
+
+/* Tomorrow Purple */
+.hljs-keyword,
+.hljs-selector-tag {
+	color: #8959a8;
+}
+
+.hljs {
+	display: block;
+	overflow-x: auto;
+	color: #4d4d4c;
+	padding: 0.5em;
+}
+
+.hljs-emphasis {
+	font-style: italic;
+}
+
+.hljs-strong {
+	font-weight: bold;
+}
+</style>
+
+<style>
+/*
+ * Markdown PDF CSS
+ */
+
+ body {
+	font-family: -apple-system, BlinkMacSystemFont, "Segoe WPC", "Segoe UI", "Ubuntu", "Droid Sans", sans-serif, "Meiryo";
+	padding: 0 12px;
+}
+
+pre {
+	background-color: #f8f8f8;
+	border: 1px solid #cccccc;
+	border-radius: 3px;
+	overflow-x: auto;
+	white-space: pre-wrap;
+	overflow-wrap: break-word;
+}
+
+pre:not(.hljs) {
+	padding: 23px;
+	line-height: 19px;
+}
+
+blockquote {
+	background: rgba(127, 127, 127, 0.1);
+	border-color: rgba(0, 122, 204, 0.5);
+}
+
+.emoji {
+	height: 1.4em;
+}
+
+code {
+	font-size: 14px;
+	line-height: 19px;
+}
+
+/* for inline code */
+:not(pre):not(.hljs) > code {
+	color: #C9AE75; /* Change the old color so it seems less like an error */
+	font-size: inherit;
+}
+
+/* Page Break : use <div class="page"/> to insert page break
+-------------------------------------------------------- */
+.page {
+	page-break-after: always;
+}
+
+</style>
+
+<script src="https://unpkg.com/mermaid/dist/mermaid.min.js"></script>
+</head>
+<body>
+  <script>
+    mermaid.initialize({
+      startOnLoad: true,
+      theme: document.body.classList.contains('vscode-dark') || document.body.classList.contains('vscode-high-contrast')
+          ? 'dark'
+          : 'default'
+    });
+  </script>
+<h1 id="%E5%9B%BE%E8%A1%A8%E7%BB%98%E5%88%B6%E5%8F%AA%E8%AE%B0%E5%BD%95mermaid%E8%AF%AD%E6%B3%95%E5%85%BC%E5%AE%B9%E6%80%A7%E6%9C%80%E4%BC%98">图表绘制(只记录mermaid语法，兼容性最优)</h1>
+<h2 id="%E6%B5%81%E7%A8%8B%E5%9B%BEflowchart">流程图(flowchart)</h2>
+<pre><code class="language-mermaid"><div class="mermaid">graph TD
+A[开始]-->B{条件判断}
+B-->|Yes|C[执行操作A]
+B-->|No|D[执行操作B]
+C-->E[结束]
+D-->E
+</div></code></pre>
+<ul>
+<li>上面示例的命令为</li>
+</ul>
+<blockquote>
+<p><code>```mermaid</code></p>
+</blockquote>
+<blockquote>
+<p><code>graph TD</code></p>
+</blockquote>
+<blockquote>
+<p><code>A[开始]--&gt;B{条件判断}</code></p>
+</blockquote>
+<blockquote>
+<p><code>B--&gt;|Yes|C[执行操作A]</code></p>
+</blockquote>
+<blockquote>
+<p><code>B--&gt;|No|D[执行操作B]</code></p>
+</blockquote>
+<blockquote>
+<p><code>C--&gt;E[结束]</code></p>
+</blockquote>
+<blockquote>
+<p><code>D--&gt;E</code></p>
+</blockquote>
+<blockquote>
+<p><code>```</code></p>
+</blockquote>
+<blockquote>
+<p><em><strong>注意：</strong></em></p>
+</blockquote>
+<ul>
+<li>流程图方向：</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th style="text-align:center">方向</th>
+<th style="text-align:center">命令</th>
+<th style="text-align:center">方向</th>
+<th style="text-align:center">命令</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:center">从上到下</td>
+<td style="text-align:center">TD / TB</td>
+<td style="text-align:center">从下到上</td>
+<td style="text-align:center">BT</td>
+</tr>
+<tr>
+<td style="text-align:center">从右到左</td>
+<td style="text-align:center">RL</td>
+<td style="text-align:center">从左到右</td>
+<td style="text-align:center">LR</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li>节点形状：</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th style="text-align:center">节点形状</th>
+<th style="text-align:center">命令</th>
+<th style="text-align:center">节点形状</th>
+<th style="text-align:center">命令</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:center">矩形</td>
+<td style="text-align:center">A[文本]</td>
+<td style="text-align:center">圆角矩形</td>
+<td style="text-align:center">A(文本)</td>
+</tr>
+<tr>
+<td style="text-align:center">菱形</td>
+<td style="text-align:center">A{文本}</td>
+<td style="text-align:center">圆形</td>
+<td style="text-align:center">A((文本))</td>
+</tr>
+<tr>
+<td style="text-align:center">旗帜形</td>
+<td style="text-align:center">A&gt;文本]</td>
+<td style="text-align:center">NONE</td>
+<td style="text-align:center">NONE</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li>连接线类型：</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th style="text-align:center">线类型</th>
+<th style="text-align:center">命令</th>
+<th style="text-align:center">线类型</th>
+<th style="text-align:center">命令</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:center">实线箭头</td>
+<td style="text-align:center">--&gt;</td>
+<td style="text-align:center">虚线箭头</td>
+<td style="text-align:center">-.-&gt;</td>
+</tr>
+<tr>
+<td style="text-align:center">粗实线箭头</td>
+<td style="text-align:center">==&gt;</td>
+<td style="text-align:center">实线</td>
+<td style="text-align:center">--</td>
+</tr>
+<tr>
+<td style="text-align:center">虚线</td>
+<td style="text-align:center">-.</td>
+<td style="text-align:center">NONE</td>
+<td style="text-align:center">NONE</td>
+</tr>
+</tbody>
+</table>
+<h2 id="%E6%97%B6%E5%BA%8F%E5%9B%BEsequence-diagram">时序图(Sequence Diagram)</h2>
+<pre><code class="language-mermaid"><div class="mermaid">sequenceDiagram
+participant A as 用户
+participant B as 系统
+participant C as 数据库
+A->>B: 登录请求
+B->>C: 验证用户信息
+C-->>B: 返回验证结果
+B-->>A: 登录成功/失败
+</div></code></pre>
+<ul>
+<li>示例的命令为:</li>
+</ul>
+<blockquote>
+<p><code>```mermaid</code></p>
+</blockquote>
+<blockquote>
+<p><code>sequenceDiagram</code></p>
+</blockquote>
+<blockquote>
+<p><code>participant A as 用户</code></p>
+</blockquote>
+<blockquote>
+<p><code>participant B as 系统</code></p>
+</blockquote>
+<blockquote>
+<p><code>participant C as 数据库</code></p>
+</blockquote>
+<blockquote>
+<p><code>A-&gt;&gt;B: 登录请求</code></p>
+</blockquote>
+<blockquote>
+<p><code>B-&gt;&gt;C: 验证用户信息</code></p>
+</blockquote>
+<blockquote>
+<p><code>C--&gt;&gt;B: 返回验证结果</code></p>
+</blockquote>
+<blockquote>
+<p><code>B--&gt;&gt;A: 登录成功/失败</code></p>
+</blockquote>
+<blockquote>
+<p><code>```</code></p>
+</blockquote>
+<ul>
+<li><em><strong>时序图语法要点</strong></em></li>
+<li>participant 定义参与者</li>
+<li>-&gt;&gt; 实线箭头</li>
+<li>--&gt;&gt; 虚线箭头</li>
+<li>note 添加注释</li>
+</ul>
+<h2 id="%E7%94%98%E7%89%B9%E5%9B%BE%E6%9C%89%E9%9C%80%E6%B1%82%E5%8F%AF%E4%BB%A5%E8%87%AA%E8%A1%8C%E5%8E%BB%E4%BA%86%E8%A7%A3">甘特图(有需求可以自行去了解)</h2>
+<h2 id="%E9%A5%BC%E5%9B%BE">饼图</h2>
+<pre><code class="language-mermaid"><div class="mermaid">pie
+title 浏览器用户占比
+"edge": 65
+"Chrome": 15
+"firefox": 7
+"其他": 13
+</div></code></pre>
+<ul>
+<li>示例的命令为：</li>
+</ul>
+<blockquote>
+<p><code>```</code></p>
+</blockquote>
+<blockquote>
+<p><code>pie</code></p>
+</blockquote>
+<blockquote>
+<p><code>title 浏览器市场份额</code></p>
+</blockquote>
+<blockquote>
+<p><code>&quot;edge&quot;: 65</code></p>
+</blockquote>
+<blockquote>
+<p><code>&quot;Chrome&quot;: 15</code></p>
+</blockquote>
+<blockquote>
+<p><code>&quot;firefox&quot;: 7</code></p>
+</blockquote>
+<blockquote>
+<p><code>&quot;其他&quot;: 13</code></p>
+</blockquote>
+<blockquote>
+<p><code>```</code></p>
+</blockquote>
+<h1 id="%E7%BB%93%E8%AF%AD%E6%9C%AC%E5%AD%A6%E4%B9%A0%E6%96%87%E6%A1%A3%E4%BB%85%E6%98%AF%E8%AE%B0%E5%BD%95%E5%AD%A6%E4%B9%A0markdown%E7%9A%84%E8%BF%87%E7%A8%8B%E5%92%8C%E9%83%A8%E5%88%86%E6%80%BB%E7%BB%93%E5%87%BA%E6%9D%A5%E7%9A%84%E7%BB%8F%E9%AA%8C%E9%9D%9E%E5%B8%B8%E6%84%9F%E8%B0%A2%E8%8F%9C%E9%B8%9F%E6%95%99%E7%A8%8B%E7%9A%84%E6%95%99%E5%AD%A6%E6%96%87%E6%A1%A3%E8%8B%A5%E6%9C%89%E7%96%91%E9%97%AE%E5%8F%AF%E4%B8%8A%E8%8F%9C%E9%B8%9F%E6%95%99%E7%A8%8B%E6%9F%A5%E9%98%85%E8%B5%84%E6%96%99httpswwwrunoobcommarkdownmd-drawhtml"><em><strong>结语：本学习文档仅是记录学习markdown的过程和部分总结出来的经验，非常感谢菜鸟教程的教学文档，若有疑问，可上菜鸟教程查阅资料(https://www.runoob.com/markdown/md-draw.html)</strong></em></h1>
+
+</body>
+</html>
